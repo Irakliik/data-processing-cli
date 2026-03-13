@@ -1,7 +1,8 @@
 const path = require("node:path");
 const readline = require("node:readline");
+const REPLHandler = require("./repl");
 
-let cwd = process.cwd();
+let state = { cwd: process.cwd() };
 
 const rl = readline.createInterface({
   input: process.stdin,
@@ -10,12 +11,11 @@ const rl = readline.createInterface({
 });
 
 process.stdout.write("Welcome to Data Processing CLI!\n");
-process.stdout.write(`You are currently in ${cwd}\n`);
+process.stdout.write(`You are currently in ${state.cwd}\n`);
 
 rl.prompt();
 
 rl.on("SIGINT", () => {
-  rl.write("CTRL + C");
   rl.close();
 });
 
@@ -27,9 +27,11 @@ rl.on("close", () => {
 rl.on("line", (input) => {
   if (input === ".exit") {
     rl.close();
+  } else {
+    REPLHandler(input, state);
   }
 
   rl.prompt();
 });
 
-module.exports = cwd;
+module.exports = state;

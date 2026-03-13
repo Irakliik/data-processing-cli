@@ -1,9 +1,14 @@
-const REPLHandler = (inp) => {
+const { up, ls, cd } = require("./navigation");
+const REPLHandler = (inp, state) => {
   const input = inp.trim();
 
   if (input === "up") {
+    up(state);
   } else if (input === "ls") {
-  } else if (input.test(/^cd\s+/)) {
+    ls(state);
+  } else if (/^cd\s+/.test(input)) {
+    cd(state, input);
+  } else if (input === "cwd") {
   }
 };
 
