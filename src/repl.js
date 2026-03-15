@@ -1,5 +1,4 @@
 const { up, ls, cd } = require("./navigation");
-const fs = require("fs");
 const REPLHandler = (inp, state) => {
   const input = inp.trim();
 
